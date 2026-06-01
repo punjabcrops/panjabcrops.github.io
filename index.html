@@ -1,295 +1,309 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Punjab Crops - Organic Food & Spices</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punjabcrops | Organic Spices, Vegetables & Dry Fruits</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: Arial, sans-serif;
-}
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #fcfbfa;
+        }
 
-body{
-    background:#f8fff4;
-    color:#333;
-    line-height:1.6;
-}
+        /* Header & Navigation */
+        header {
+            background-color: #2c5e3b; /* Deep organic green */
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
 
-header{
-    background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
-    url('https://images.unsplash.com/photo-1518843875459-f738682238a6');
-    background-size:cover;
-    background-position:center;
-    color:white;
-    text-align:center;
-    padding:120px 20px;
-}
+        header .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
 
-header h1{
-    font-size:55px;
-    margin-bottom:15px;
-}
+        header .logo span {
+            color: #f4b41a; /* Warm gold accent */
+        }
 
-header p{
-    font-size:22px;
-}
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
 
-nav{
-    background:#2e7d32;
-    padding:15px;
-    text-align:center;
-    position:sticky;
-    top:0;
-}
+        nav a:hover {
+            color: #f4b41a;
+        }
 
-nav a{
-    color:white;
-    text-decoration:none;
-    margin:0 15px;
-    font-weight:bold;
-    font-size:18px;
-}
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 60vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
 
-nav a:hover{
-    color:#ffeb3b;
-}
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
 
-.container{
-    width:90%;
-    max-width:1200px;
-    margin:auto;
-    padding:50px 0;
-}
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        }
 
-.section-title{
-    text-align:center;
-    font-size:38px;
-    color:#2e7d32;
-    margin-bottom:40px;
-}
+        .btn {
+            background-color: #f4b41a;
+            color: #2c5e3b;
+            padding: 0.75rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.2s;
+        }
 
-.products{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
-}
+        .btn:hover {
+            background-color: #e0a112;
+            transform: translateY(-2px);
+        }
 
-.card{
-    background:white;
-    border-radius:12px;
-    overflow:hidden;
-    box-shadow:0 4px 10px rgba(0,0,0,0.1);
-    transition:0.3s;
-}
+        /* Products Section */
+        .products {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
 
-.card:hover{
-    transform:translateY(-8px);
-}
+        .products h2 {
+            font-size: 2.5rem;
+            color: #2c5e3b;
+            margin-bottom: 3rem;
+            position: relative;
+        }
 
-.card img{
-    width:100%;
-    height:220px;
-    object-fit:cover;
-}
+        .products h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #f4b41a;
+            margin: 10px auto 0;
+        }
 
-.card-content{
-    padding:20px;
-}
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
 
-.card-content h3{
-    color:#2e7d32;
-    margin-bottom:10px;
-}
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-bottom: 4px solid #2c5e3b;
+        }
 
-.about{
-    background:#ffffff;
-    padding:50px;
-    border-radius:12px;
-    box-shadow:0 4px 10px rgba(0,0,0,0.1);
-}
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
 
-.contact{
-    text-align:center;
-    background:#2e7d32;
-    color:white;
-    padding:60px 20px;
-}
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
 
-.contact h2{
-    margin-bottom:20px;
-    font-size:36px;
-}
+        .product-card h3 {
+            padding: 1.5rem 1rem 0.5rem;
+            color: #2c5e3b;
+        }
 
-.contact p{
-    font-size:20px;
-    margin:10px 0;
-}
+        .product-card p {
+            padding: 0 1rem 1.5rem;
+            color: #666;
+            font-size: 0.95rem;
+        }
 
-.contact a{
-    color:#ffeb3b;
-    text-decoration:none;
-}
+        /* Contact Section */
+        .contact {
+            background-color: #2c5e3b;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
 
-.footer{
-    background:#1b5e20;
-    color:white;
-    text-align:center;
-    padding:20px;
-}
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
 
-.btn{
-    display:inline-block;
-    margin-top:20px;
-    background:#ff9800;
-    color:white;
-    padding:12px 25px;
-    border-radius:5px;
-    text-decoration:none;
-    font-weight:bold;
-}
+        .contact p {
+            color: #e0e0e0;
+            margin-bottom: 3rem;
+        }
 
-.btn:hover{
-    background:#f57c00;
-}
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
 
-@media(max-width:768px){
-    header h1{
-        font-size:40px;
-    }
+        .contact-info-block {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+        }
 
-    header p{
-        font-size:18px;
-    }
-}
-</style>
+        .contact-info-block h3 {
+            color: #f4b41a;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-info-block a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info-block a:hover {
+            color: #f4b41a;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1e4228;
+            color: #a3b8a8;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav a {
+                margin: 0 0.75rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-    <h1>Punjab Crops</h1>
-    <p>Organic Food, Spices, Vegetables & Dry Products</p>
-    <a href="#contact" class="btn">Contact Us</a>
-</header>
+    <header>
+        <div class="logo">Punjab<span>crops</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#products">Our Products</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+    </header>
 
-<nav>
-    <a href="#home">Home</a>
-    <a href="#products">Products</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-</nav>
+    <section class="hero" id="home">
+        <h1>Pure. Organic. Authentic.</h1>
+        <p>Bringing the rich, fertile goodness of Punjab straight to your kitchen. Experience 100% natural spices, fresh vegetables, and premium dry fruits.</p>
+        <a href="#contact" class="btn">Order Now</a>
+    </section>
 
-<section class="container" id="products">
-    <h2 class="section-title">Our Organic Products</h2>
+    <section class="products" id="products">
+        <h2>What We Offer</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=400&q=80" alt="Organic Spices">
+                <h3>Organic Spices</h3>
+                <p>Aromatic, unadulterated, and finely ground spices bursting with traditional Punjabi flavors.</p>
+            </div>
 
-    <div class="products">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=400&q=80" alt="Fresh Vegetables">
+                <h3>Fresh Vegetables</h3>
+                <p>Farm-fresh, chemical-free vegetables harvested sustainably for your health and well-being.</p>
+            </div>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5" alt="Turmeric">
-            <div class="card-content">
-                <h3>Organic Turmeric</h3>
-                <p>Pure and natural turmeric powder directly sourced from farms.</p>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=400&q=80" alt="Premium Dry Fruits">
+                <h3>Premium Dry Fruits</h3>
+                <p>Nutrient-dense, high-quality crunch assortments perfect for healthy snacking and gifting.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Get In Touch</h2>
+        <p>Have questions or want to place a bulk order? Reach out to us directly!</p>
+        
+        <div class="contact-container">
+            <div class="contact-info-block">
+                <h3>Our Location</h3>
+                <p>Amritsar, Punjab</p>
+            </div>
+
+            <div class="contact-info-block">
+                <h3>Call / WhatsApp</h3>
+                <p><a href="tel:+919876709038">+91 9876709038</a></p>
+            </div>
+
+            <div class="contact-info-block">
+                <h3>Email Us</h3>
+                <p><a href="mailto:Punjabcrops@gmail.com">Punjabcrops@gmail.com</a></p>
+            </div>
+
+            <div class="contact-info-block">
+                <h3>Follow Us</h3>
+                <p><a href="https://instagram.com/punjabcrops" target="_blank">@punjabcrops</a></p>
             </div>
         </div>
+    </section>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d" alt="Red Chilli">
-            <div class="card-content">
-                <h3>Red Chilli Powder</h3>
-                <p>Freshly processed organic chilli powder with rich flavor.</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e" alt="Vegetables">
-            <div class="card-content">
-                <h3>Organic Vegetables</h3>
-                <p>Farm fresh vegetables grown without harmful chemicals.</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1" alt="Dry Fruits">
-            <div class="card-content">
-                <h3>Dry Fruits</h3>
-                <p>Premium quality almonds, cashews, raisins and more.</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716" alt="Dry Vegetables">
-            <div class="card-content">
-                <h3>Dry Vegetables</h3>
-                <p>Healthy dried vegetables for long shelf life and nutrition.</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df" alt="Dry Flowers">
-            <div class="card-content">
-                <h3>Dry Flowers</h3>
-                <p>Natural dry flowers for decoration, herbal and organic uses.</p>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<section class="container" id="about">
-    <div class="about">
-        <h2 class="section-title">About Punjab Crops</h2>
-
-        <p>
-            Punjab Crops is a trusted organic products business based in Amritsar, Punjab.
-            We specialize in buying and selling high-quality organic spices, vegetables,
-            dry vegetables, dry fruits, dry flowers and natural food products.
-        </p>
-
-        <br>
-
-        <p>
-            We work directly with farmers and suppliers to provide fresh, healthy,
-            and chemical-free products for customers, wholesalers, sellers and buyers.
-        </p>
-
-        <br>
-
-        <p>
-            Our mission is to promote healthy living with pure organic farming products
-            across India and worldwide.
-        </p>
-    </div>
-</section>
-
-<section class="contact" id="contact">
-    <h2>Contact Punjab Crops</h2>
-
-    <p><strong>Phone:</strong> +91 9876709038</p>
-
-    <p>
-        <strong>Email:</strong>
-        <a href="mailto:Punjabcrops@gmail.com">Punjabcrops@gmail.com</a>
-    </p>
-
-    <p>
-        <strong>Instagram:</strong>
-        <a href="https://www.instagram.com/punjabcrops?igsh=MWpkeTh3aW44eHU5bQ%3D%3D&utm_source=qr" target="_blank">
-            @punjabcrops
-        </a>
-    </p>
-
-    <p><strong>Address:</strong> Amritsar, Punjab, India</p>
-</section>
-
-<footer class="footer">
-    <p>© 2026 Punjab Crops | Organic Food & Spices Business</p>
-</footer>
+    <footer>
+        &copy; 2026 Punjabcrops. All Rights Reserved. Crafted for wholesome living.
+    </footer>
 
 </body>
 </html>
+
 ```
